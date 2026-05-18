@@ -1,0 +1,240 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Rassoul Bat BTP - Construction palette from logo */
+  --background: #FAFAF8;
+  --foreground: #1C1C1C;
+  --card: #FFFFFF;
+  --card-foreground: #1C1C1C;
+  --popover: #FFFFFF;
+  --popover-foreground: #1C1C1C;
+  --primary: #1C1C1C;
+  --primary-foreground: #FAFAF8;
+  --secondary: #F0EDE8;
+  --secondary-foreground: #1C1C1C;
+  --muted: #E8E4DD;
+  --muted-foreground: #6B6560;
+  --accent: #B87333;
+  --accent-foreground: #FFFFFF;
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: #FAFAF8;
+  --border: #D4CFC6;
+  --input: #F0EDE8;
+  --ring: #B87333;
+  --radius: 0rem;
+
+  /* Brand colors from logo */
+  --copper: #B87333;
+  --copper-light: #CD9B6D;
+  --copper-dark: #8B5A2B;
+  --charcoal: #1C1C1C;
+  --stone: #F0EDE8;
+  --blueprint: #1E3A5F;
+  --blueprint-light: #2D5A87;
+  --grid-line: rgba(28, 28, 28, 0.06);
+  
+  /* Admin */
+  --admin-bg: #0F0F0F;
+  --admin-surface: #1A1A1A;
+  --admin-border: #2A2A2A;
+}
+
+@theme inline {
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius));
+  --radius-md: calc(var(--radius));
+  --radius-lg: calc(var(--radius));
+  --radius-xl: calc(var(--radius));
+  --color-copper: var(--copper);
+  --color-charcoal: var(--charcoal);
+  --color-stone: var(--stone);
+  --color-blueprint: var(--blueprint);
+  --color-admin-bg: var(--admin-bg);
+  --color-admin-surface: var(--admin-surface);
+  --color-admin-border: var(--admin-border);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+}
+
+/* Custom utilities */
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-body {
+    font-family: var(--font-sans);
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .text-copper {
+    color: var(--copper);
+  }
+  .bg-copper {
+    background-color: var(--copper);
+  }
+  .border-copper {
+    border-color: var(--copper);
+  }
+  .bg-blueprint {
+    background-color: var(--blueprint);
+  }
+  .bg-admin {
+    background-color: var(--admin-bg);
+  }
+  .bg-admin-surface {
+    background-color: var(--admin-surface);
+  }
+  .border-admin {
+    border-color: var(--admin-border);
+  }
+  
+  /* Construction grid pattern */
+  .bg-grid {
+    background-image: 
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  
+  .bg-grid-dense {
+    background-image: 
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  
+  /* Diagonal stripes for construction feel */
+  .bg-stripes {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 10px,
+      var(--grid-line) 10px,
+      var(--grid-line) 11px
+    );
+  }
+  
+  /* Technical annotation style */
+  .annotation {
+    @apply font-mono text-[10px] tracking-wider uppercase;
+    color: var(--copper);
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--stone);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--copper);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--copper-dark);
+}
+
+/* Custom selection */
+::selection {
+  background: var(--copper);
+  color: white;
+}
+
+/* Range input for compare component */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 3px;
+  height: 100vh;
+  background: var(--copper);
+  cursor: ew-resize;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 3px;
+  height: 100vh;
+  background: var(--copper);
+  cursor: ew-resize;
+  border: none;
+}
+
+/* Image optimisation — shimmer placeholder */
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Pulse/blink animation for alerts */
+@keyframes pulse-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.animate-pulse-blink {
+  animation: pulse-blink 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.optimized-img {
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
+}
+.optimized-img--loaded {
+  opacity: 1;
+}
+
+/* GPU-accelerated image hover zoom */
+.img-zoom {
+  will-change: transform;
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.group:hover .img-zoom {
+  transform: scale(1.05);
+}
